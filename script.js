@@ -85,3 +85,70 @@ const sectionObserver = new IntersectionObserver(
 sections.forEach((section) => sectionObserver.observe(section));
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Visitor tracking (privacy-friendly): one anonymous visit per browser tab session.
+// Configure Supabase in supabase-config.js before publishing.
+(async function trackPortfolioVisit() {
+  const config = window.PORTFOLIO_SUPABASE || {};
+  if (
+    !config.url ||
+    !config.anonKey ||
+    config.url.includes("YOUR_PROJECT") ||
+    config.anonKey.includes("YOUR_SUPABASE")
+  ) {
+    console.info(
+      "Visitor tracking is not connected yet. Add Supabase credentials in supabase-config.js.",
+    );
+    return;
+  }
+  if (!window.supabase?.createClient) return;
+
+  const sourceFromUrl = new URLSearchParams(location.search)
+    .get("utm_source")
+    ?.toLowerCase();
+  const referrer = document.referrer;
+  const refHost = (() => {
+    try {
+      return referrer ? new URL(referrer).hostname.toLowerCase() : "";
+    } catch {
+      return "";
+    }
+  })();
+  let source = "other";
+  const candidate = sourceFromUrl || refHost;
+  if (
+    candidate.includes("facebook") ||
+    candidate === "fb" ||
+    candidate === "meta"
+  )
+    source = "facebook";
+  else if (candidate.includes("telegram") || candidate === "tg")
+    source = "telegram";
+  else if (candidate && !["direct", "none"].includes(candidate))
+    source = "other";
+
+  // sessionStorage avoids repeatedly counting refreshes in the same tab session.
+  const visitKey = "rek_lina_visit_recorded_v1";
+  try {
+    if (sessionStorage.getItem(visitKey)) return;
+  } catch (_) {}
+
+  const client = window.supabase.createClient(config.url, config.anonKey);
+
+  const sessionId = crypto.randomUUID();
+
+  const { error } = await client.from("visitor_events").insert({
+    visitor_id: sessionId,
+    source: source,
+    referrer: referrer || null,
+    page_path: location.pathname,
+  });
+
+  if (!error) {
+    try {
+      sessionStorage.setItem(visitKey, "1");
+    } catch (_) {}
+  } else {
+    console.warn("Visitor tracking could not save this visit:", error.message);
+  }
+})();
