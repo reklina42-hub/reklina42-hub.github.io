@@ -1,1 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>REK LINA ADMIN | Visitor Dashboard</title>
+
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Private REK LINA visitor analytics dashboard."
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+
+  <body class="admin-body">
+    <main class="admin-wrap">
+      <header class="admin-head">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">&lt;/&gt;</span> REK LINA</a
+        ><a href="index.html" class="back-top">← Portfolio</a>
+      </header>
+      <section class="admin-panel" id="loginPanel">
+        <p class="eyebrow">PRIVATE AREA / ADMIN</p>
+        <h1>Visitor Dashboard</h1>
+        <p class="admin-muted">
+          Sign in with the Supabase admin account you created.
+        </p>
+        <form id="loginForm" class="admin-form">
+          <label
+            >Email<input
+              id="email"
+              type="email"
+              required
+              autocomplete="username" /></label
+          ><label
+            >Password<input
+              id="password"
+              type="password"
+              required
+              autocomplete="current-password" /></label
+          ><button class="btn btn-primary" type="submit">Sign in</button>
+          <p id="loginMessage" class="admin-message" role="status"></p>
+        </form>
+      </section>
+      <section id="dashboardPanel" hidden>
+        <div class="dashboard-title">
+          <div>
+            <p class="eyebrow">REK LINA / ANALYTICS</p>
+            <h1>Visitor Dashboard</h1>
+            <p class="admin-muted">
+              Anonymous visit statistics. No visitor names or personal profiles
+              are collected.
+            </p>
+          </div>
+          <button id="logoutBtn" class="btn btn-outline">Sign out</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>Total Visitors</span><strong id="totalCount">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Facebook</span><strong id="facebookCount">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Telegram</span><strong id="telegramCount">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Other</span><strong id="otherCount">—</strong>
+          </article>
+        </div>
+        <section class="history-card">
+          <div class="history-head">
+            <div>
+              <h2>Visitor History</h2>
+              <p class="admin-muted">Most recent visits first</p>
+            </div>
+            <button id="refreshBtn" class="btn btn-outline">Refresh</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; time</th>
+                  <th>Source</th>
+                  <th>Referrer</th>
+                  <th>Page</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr>
+                  <td colspan="4">Loading…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="dashboardMessage" class="admin-message" role="status"></p>
+        </section>
+      </section>
+      <footer class="admin-footer">REK LINA · Private visitor analytics</footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
 
